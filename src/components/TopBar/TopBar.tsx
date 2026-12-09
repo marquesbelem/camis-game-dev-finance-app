@@ -18,6 +18,7 @@ import {
   BarChart3,
   Wallet,
   ChevronDown,
+  HandCoins,
 } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle/ThemeToggle";
 import styles from "./TopBar.module.css";
@@ -33,6 +34,7 @@ const financeLinks = [
   { href: "/", icon: LayoutDashboard, label: "Dashboard" },
   { href: "/charts", icon: BarChart3, label: "Gráficos" },
   { href: "/expenses", icon: Receipt, label: "Despesas" },
+  { href: "/debts", icon: HandCoins, label: "Dívidas" },
   { href: "/categories", icon: Tag, label: "Categorias" },
   { href: "/settings", icon: Sliders, label: "Parâmetros" },
 ];

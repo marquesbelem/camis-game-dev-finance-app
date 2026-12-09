@@ -100,3 +100,47 @@ export interface PetAlert {
   message: string;
 }
 
+// ── Debt Types ──────────────────────────────────────────────────────────────
+export type DebtStatusType = "ATIVA" | "QUITADA";
+
+export interface DebtInstallmentInfo {
+  installmentGroupId: string;
+  expenseTitle: string;
+  totalCount: number;
+  paidCount: number;
+  remainingCount: number;
+  paidAmount: number;
+  remainingAmount: number;
+  totalAmount: number;
+}
+
+export interface InstallmentGroupSummary extends DebtInstallmentInfo {
+  categoryId: string;
+  category: {
+    id: string;
+    name: string;
+    colorCode: string;
+    iconRef: string;
+  };
+  linkedDebtId: string | null;
+}
+
+export interface Debt {
+  id: string;
+  name: string;
+  amount: number;
+  description: string | null;
+  status: DebtStatusType;
+  installmentGroupId: string | null;
+  installmentInfo?: DebtInstallmentInfo | null;
+  categoryId: string;
+  category: {
+    id: string;
+    name: string;
+    colorCode: string;
+    iconRef: string;
+  };
+  createdAt: string;
+  updatedAt: string;
+}
+

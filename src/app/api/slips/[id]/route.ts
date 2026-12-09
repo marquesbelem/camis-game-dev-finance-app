@@ -4,6 +4,7 @@ import { saveUploadedFile, deleteUploadedFile } from "@/lib/upload";
 import { recomputeAchievements, awardXp } from "@/lib/achievements";
 import { isRateLimited, getClientIp } from "@/lib/rate-limit";
 import { sanitizeInput } from "@/lib/security";
+import { syncLinkedDebtForGroup } from "@/lib/debts";
 
 // PUT /api/slips/[id]  (multipart/form-data — all fields optional)
 export async function PUT(
@@ -220,6 +221,10 @@ export async function PUT(
       include: { category: true },
     });
 
+    if (existing.installmentGroupId) {
+      await syncLinkedDebtForGroup(userId, existing.installmentGroupId);
+    }
+
     return NextResponse.json(updated);
   } catch (error) {
     console.error("[PUT /api/slips/:id]", error);
@@ -372,6 +377,10 @@ export async function DELETE(
 
     // Recompute achievements asynchronously after mutation
     recomputeAchievements(userId).catch(console.error);
+
+    if (existing.installmentGroupId) {
+      await syncLinkedDebtForGroup(userId, existing.installmentGroupId);
+    }
 
     return new NextResponse(null, { status: 204 });
   } catch (error) {
