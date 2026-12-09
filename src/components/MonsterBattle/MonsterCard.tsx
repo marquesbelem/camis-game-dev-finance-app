@@ -8,9 +8,14 @@ import styles from "./MonsterCard.module.css";
 interface BattleSlashProps {
   amount: number;
   onComplete?: () => void;
+  bannerText?: string;
 }
 
-export function BattleSlash({ amount, onComplete }: BattleSlashProps) {
+export function BattleSlash({
+  amount,
+  onComplete,
+  bannerText = "DESPESA MONSTRO DERROTADA! +25 XP",
+}: BattleSlashProps) {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
@@ -37,7 +42,7 @@ export function BattleSlash({ amount, onComplete }: BattleSlashProps) {
       </div>
       <div className={styles.bossDefeatedBanner}>
         <Swords size={22} />
-        <span>DESPESA MONSTRO DERROTADA! +25 XP</span>
+        <span>{bannerText}</span>
       </div>
     </>
   );

@@ -180,9 +180,13 @@ export async function DELETE(request: Request, context: RouteContext) {
       );
     }
 
-    // ── Atomic transaction: reassign slips → delete category ────────────────
+    // ── Atomic transaction: reassign slips & debts → delete category ──────
     await prisma.$transaction([
       prisma.paymentSlip.updateMany({
+        where: { categoryId: id, userId },
+        data: { categoryId: fallback.id },
+      }),
+      prisma.debt.updateMany({
         where: { categoryId: id, userId },
         data: { categoryId: fallback.id },
       }),

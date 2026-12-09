@@ -36,6 +36,7 @@ model User {
   pets             Pet[]
   petVaccines      PetVaccine[]
   petAppointments  PetAppointment[]
+  debts            Debt[]
 }
 
 model Category {
@@ -53,6 +54,7 @@ model Category {
   
   slips           PaymentSlip[]
   monthlyBudgets  MonthlyCategoryBudget[]
+  debts           Debt[]
 
   @@unique([name, userId])
 }
@@ -81,6 +83,8 @@ model PaymentSlip {
   user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   petVaccines PetVaccine[]
+
+  @@index([userId, installmentGroupId])
 }
 
 model Achievement {
@@ -341,5 +345,31 @@ model PetAppointment {
   @@index([petId])
   @@index([userId])
   @@index([date])
+}
+
+enum DebtStatus {
+  ATIVA
+  QUITADA
+}
+
+model Debt {
+  id                 String     @id @default(uuid())
+  name               String
+  amount             Float
+  description        String?    @db.VarChar(60)
+  status             DebtStatus @default(ATIVA)
+  installmentGroupId String?
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  categoryId         String
+  category           Category   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  userId             String
+  user               User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, installmentGroupId])
+  @@index([userId, status])
+  @@index([categoryId])
 }
 
